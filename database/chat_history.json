@@ -1,0 +1,58 @@
+[
+    {
+        "role": "user",
+        "content": "abstract"
+    },
+    {
+        "role": "assistant",
+        "content": "Ollama request error: 404 Client Error: Not Found for url: http://localhost:11434/api/generate"
+    },
+    {
+        "role": "user",
+        "content": "abstract"
+    },
+    {
+        "role": "assistant",
+        "content": "Ollama request timed out. Try again with a shorter prompt."
+    },
+    {
+        "role": "user",
+        "content": "abstract"
+    },
+    {
+        "role": "assistant",
+        "content": "Ollama request timed out. Try again with a shorter prompt."
+    },
+    {
+        "role": "user",
+        "content": "abstract"
+    },
+    {
+        "role": "assistant",
+        "content": "Ollama request timed out. Try again with a shorter prompt."
+    },
+    {
+        "role": "user",
+        "content": "abstract"
+    },
+    {
+        "role": "assistant",
+        "content": "Ollama request timed out. Try again with a shorter prompt."
+    },
+    {
+        "role": "user",
+        "content": "skills"
+    },
+    {
+        "role": "assistant",
+        "content": "Ollama request timed out. Try again with a shorter prompt."
+    },
+    {
+        "role": "user",
+        "content": "skills"
+    },
+    {
+        "role": "assistant",
+        "content": "Ollama request timed out. Try again with a shorter prompt."
+    }
+]

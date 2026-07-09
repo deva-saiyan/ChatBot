@@ -1,0 +1,109 @@
+.chat-section {
+    min-height: 100vh;
+    padding: 40px 15px;
+    background: linear-gradient(135deg, #020617, #0f172a, #1e293b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chat-card {
+    width: 100%;
+    max-width: 850px;
+    padding: 30px;
+    border-radius: 24px;
+    color: white;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(18px);
+}
+
+.chat-header {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.bot-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.chat-header h1 {
+    margin: 0;
+}
+
+.chat-header p {
+    color: #cbd5e1;
+    margin-top: 5px;
+}
+
+.chat-form {
+    display: flex;
+    gap: 12px;
+}
+
+.chat-form input {
+    flex: 1;
+    padding: 15px;
+    border-radius: 14px;
+    border: 1px solid #334155;
+    outline: none;
+    background: #020617;
+    color: white;
+}
+
+.chat-form button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.answer-box,
+.chunks-box {
+    margin-top: 25px;
+}
+
+.question,
+.answer,
+.chunk-card {
+    padding: 18px;
+    border-radius: 16px;
+    margin-bottom: 15px;
+    background: rgba(2, 6, 23, 0.65);
+    border: 1px solid #334155;
+}
+
+.answer {
+    background: rgba(37, 99, 235, 0.18);
+}
+
+.chunk-card p {
+    color: #e2e8f0;
+    line-height: 1.6;
+}
+
+.chunk-card small {
+    color: #38bdf8;
+}
+
+@media (max-width: 600px) {
+    .chat-form {
+        flex-direction: column;
+    }
+
+    .chat-card {
+        padding: 22px;
+    }
+}

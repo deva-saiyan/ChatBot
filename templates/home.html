@@ -1,0 +1,130 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+<section class="hero-section d-flex align-items-center">
+
+    <div class="container text-center text-white">
+
+        <div class="mb-4">
+            <span class="badge bg-primary fs-6 px-4 py-2">
+                🚀 Intelligent NLP-Powered RAG Chatbot
+            </span>
+        </div>
+
+        <h1 class="display-3 fw-bold animate-title">
+            🤖 AI Document Chatbot
+        </h1>
+
+        <p class="lead mt-4 animate-subtitle mx-auto" style="max-width:850px;">
+
+            Upload your <strong>PDF</strong>,
+            <strong>DOCX</strong>,
+            <strong>TXT</strong> and
+            <strong>CSV</strong> documents.
+
+            The chatbot intelligently processes your documents using
+            <strong>Regex</strong>,
+            <strong>spaCy NLP</strong>,
+            <strong>Sentence Transformers</strong>,
+            <strong>ChromaDB</strong>,
+            and
+            <strong>Ollama (DeepSeek-R1)</strong>
+            to generate accurate, context-aware answers.
+
+        </p>
+
+        <div class="mt-5">
+
+            <a href="{% url 'Bot:ingest_view' %}"
+               class="btn btn-primary btn-lg px-5 py-3 mx-2 shadow">
+
+                📂 Upload Documents
+
+            </a>
+
+            <a href="{% url 'Bot:chatbot' %}"
+               class="btn btn-warning btn-lg px-5 py-3 mx-2 shadow">
+
+                💬 Start Chatting
+
+            </a>
+
+        </div>
+
+        <div class="row mt-5 g-4">
+
+            <div class="col-md-3">
+
+                <div class="feature-card">
+
+                    <h2>📄</h2>
+
+                    <h5>Document Loader</h5>
+
+                    <p>
+                        Supports PDF, DOCX, TXT and CSV files.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="feature-card">
+
+                    <h2>🧠</h2>
+
+                    <h5>NLP Processing</h5>
+
+                    <p>
+                        Regex, Tokenization, Lemmatization, Stopwords & NER.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="feature-card">
+
+                    <h2>🔍</h2>
+
+                    <h5>Semantic Search</h5>
+
+                    <p>
+                        Sentence Transformers + ChromaDB Vector Search.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="feature-card">
+
+                    <h2>🤖</h2>
+
+                    <h5>LLM Response</h5>
+
+                    <p>
+                        DeepSeek-R1 powered by Ollama with Chat History.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

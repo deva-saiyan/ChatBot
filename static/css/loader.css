@@ -1,0 +1,143 @@
+.ingest-section {
+    min-height: 100vh;
+    padding: 40px 15px;
+    background: linear-gradient(135deg, #020617, #0f172a, #1e293b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.glass-card {
+    width: 100%;
+    max-width: 620px;
+    padding: 40px 35px;
+    border-radius: 25px;
+    text-align: center;
+    color: white;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+    animation: fadeUp 0.8s ease;
+}
+
+.icon-box {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.35);
+}
+
+.glass-card h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.upload-box {
+    padding: 35px 20px;
+    border: 2px dashed #38bdf8;
+    border-radius: 20px;
+    background: rgba(2, 6, 23, 0.55);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.upload-box:hover {
+    background: rgba(56, 189, 248, 0.12);
+    transform: translateY(-3px);
+}
+
+.upload-box input {
+    display: none;
+}
+
+.upload-icon {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 10px;
+    color: #38bdf8;
+}
+
+.upload-box strong {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.upload-box small {
+    color: #94a3b8;
+}
+
+.upload-btn {
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.upload-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.4);
+}
+
+.result-box {
+    margin-top: 25px;
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    color: #dcfce7;
+}
+
+.result-box h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .glass-card {
+        padding: 30px 20px;
+    }
+
+    .glass-card h1 {
+        font-size: 26px;
+    }
+
+    .upload-box {
+        padding: 28px 15px;
+    }
+}
