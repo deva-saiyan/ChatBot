@@ -61,51 +61,76 @@ from .file.prompt import PromptBuilder
 from .file.llm import OllamaLLM
 from .file.history import ChatHistory
 
+
 def chatbot_view(request):
-    answer = ""
     question = ""
+    answer = ""
     retrieved_chunks = []
 
     embedder = Embedder()
-    prompt_builder = PromptBuilder()
-    llm = OllamaLLM(model_name="deepseek-r1:7b")
+
+    prompt_builder = PromptBuilder(
+        max_context_chars=1800,
+        max_history_chars=400
+    )
+
+    llm = OllamaLLM(
+        model_name="deepseek-r1:7b",
+        timeout=600
+    )
+
     history = ChatHistory()
 
     if request.method == "POST":
-        question = request.POST.get("question", "").strip()
+        question = request.POST.get(
+            "question",
+            ""
+        ).strip()
 
         if question:
-            # 1. Save user question
-            history.add_user_message(question)
+            previous_history = (
+                history.get_last_messages(6)
+            )
 
-            # 2. Search similar chunks from ChromaDB
             retrieved_chunks = embedder.search(
                 query=question,
                 top_k=2
             )
 
-            # 3. Build RAG prompt
             prompt = prompt_builder.build_prompt(
                 question=question,
                 retrieved_chunks=retrieved_chunks,
-                history=history.get_history()
+                history=previous_history
             )
 
-            # 4. Generate answer from Ollama
-            answer = llm.generate_with_options(
+            result = llm.generate_with_options(
                 prompt=prompt,
-                temperature=0.2,
-                max_tokens=400
+                temperature=0.1,
+                max_tokens=500
             )
 
-            # 5. Save assistant answer
+            if result.get("success"):
+                answer = result.get(
+                    "answer",
+                    ""
+                ).strip()
+            else:
+                answer = result.get(
+                    "error",
+                    "Unable to generate a response."
+                )
+
+            history.add_user_message(question)
             history.add_assistant_message(answer)
             history.save()
 
-    return render(request, "chatbot.html", {
-        "question": question,
-        "answer": answer,
-        "retrieved_chunks": retrieved_chunks,
-        "history": history.get_history()
-    })
-
+    return render(
+        request,
+        "chatbot.html",
+        {
+            "question": question,
+            "answer": answer,
+            "retrieved_chunks": retrieved_chunks,
+            "history": history.get_history()
+        }
+    )
