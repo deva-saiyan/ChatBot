@@ -54,5 +54,22 @@
     {
         "role": "assistant",
         "content": "Ollama request timed out. Try again with a shorter prompt."
+    },
+    {
+        "role": "user",
+        "content": "show abstract buddy"
+    },
+    {
+        "role": "assistant",
+        "content": {
+            "success": true,
+            "answer": "Here’s an excerpt from the document context that provides a summary of the abstract:\n\n\"Considering limitations local receptive field CNNs long range context modeling use Vision Transformers ViTs multi scale feature acquisition studied improve behavioral understanding computational costs ViT uses self attention obtain global context image patches relying local convolutions Lightweight CNN Vision Transformer 2024 shows hybrid models CNN ViT incorporate paradigms Shi X. et al 2024 introduce multi scale deep learning technique combines features different receptive fields improving behavioral representation maintaining local information global context transformers need lots data trained heavy computational resources memory making embedded implementation difficult existing trade accuracy context representation computational cost motivated research Transfer Learning Federated Learning Deep Reinforcement Learning use deep learning CNN hybrid models lightweight model Vision Transformers greatly advanced ability automatically recognize distractions comparison classical machine learning certain limitations associated huge computing cost associated big parameter CNN ViT model restricts application embedded systems generalization affected models trained benchmark",
+            "error": null,
+            "model": "deepseek-r1:7b",
+            "total_duration": 348646036300,
+            "load_duration": 50662060900,
+            "prompt_eval_count": 1253,
+            "eval_count": 400
+        }
     }
 ]
